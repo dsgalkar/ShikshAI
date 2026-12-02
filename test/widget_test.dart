@@ -12,11 +12,74 @@ import 'package:shikshai/domain/models/tutor_language.dart';
 import 'package:shikshai/ui/features/tutor/view_models/tutor_view_model.dart';
 
 Uint8List _tinyPngBytes() => Uint8List.fromList([
-      137, 80, 78, 71, 13, 10, 26, 10, 0, 0, 0, 13, 73, 72, 68, 82, 0, 0, 0, 1,
-      0, 0, 0, 1, 8, 6, 0, 0, 0, 31, 21, 196, 137, 0, 0, 0, 10, 73, 68, 65, 84,
-      120, 156, 99, 0, 1, 0, 0, 5, 0, 1, 13, 10, 45, 180, 0, 0, 0, 0, 73, 69,
-      78, 68, 174, 66, 96, 130,
-    ]);
+  137,
+  80,
+  78,
+  71,
+  13,
+  10,
+  26,
+  10,
+  0,
+  0,
+  0,
+  13,
+  73,
+  72,
+  68,
+  82,
+  0,
+  0,
+  0,
+  1,
+  0,
+  0,
+  0,
+  1,
+  8,
+  6,
+  0,
+  0,
+  0,
+  31,
+  21,
+  196,
+  137,
+  0,
+  0,
+  0,
+  10,
+  73,
+  68,
+  65,
+  84,
+  120,
+  156,
+  99,
+  0,
+  1,
+  0,
+  0,
+  5,
+  0,
+  1,
+  13,
+  10,
+  45,
+  180,
+  0,
+  0,
+  0,
+  0,
+  73,
+  69,
+  78,
+  68,
+  174,
+  66,
+  96,
+  130,
+]);
 
 void main() {
   group('Domain & DemoTutorService', () {
@@ -56,12 +119,8 @@ void main() {
       final repo = ShikshTutorRepository(
         isFirebaseReady: false,
         initialStatusNote: 'Demo mode active for test',
-        demoTutorService: const DemoTutorService(simulatedDelay: Duration.zero),
       );
-      return TutorViewModel(
-        repository: repo,
-        speechService: SpeechService(),
-      );
+      return TutorViewModel(repository: repo, speechService: SpeechService());
     }
 
     testWidgets(
@@ -82,7 +141,9 @@ void main() {
           ),
         );
 
-        await tester.pumpWidget(ShikshAiApp(viewModel: vm, useGoogleFonts: false));
+        await tester.pumpWidget(
+          ShikshAiApp(viewModel: vm, useGoogleFonts: false),
+        );
         await tester.pump(const Duration(milliseconds: 300));
 
         expect(find.text('ShikshAI'), findsOneWidget);
@@ -102,49 +163,44 @@ void main() {
         expect(find.text('V = I × R'), findsOneWidget);
 
         // Answer all 3 questions and verify Score panel appears
-        await tester.ensureVisible(find.text('V = I × R'));
         await tester.tap(find.text('V = I × R'));
         await tester.pump();
-
-        await tester.ensureVisible(find.text('Ohm (Ω)'));
         await tester.tap(find.text('Ohm (Ω)'));
         await tester.pump();
-
-        await tester.ensureVisible(find.text('3 A'));
         await tester.tap(find.text('3 A'));
         await tester.pump(const Duration(milliseconds: 200));
 
-        await tester.ensureVisible(find.text('Score: 3 / 3'));
         expect(find.text('Score: 3 / 3'), findsOneWidget);
         expect(find.text('Advance to Applied Level'), findsOneWidget);
         expect(tester.takeException(), isNull);
       },
     );
 
-    testWidgets(
-      'renders cleanly on mobile 390x844 without overflow',
-      (tester) async {
-        await tester.binding.setSurfaceSize(const Size(390, 844));
-        addTearDown(() => tester.binding.setSurfaceSize(null));
+    testWidgets('renders cleanly on mobile 390x844 without overflow', (
+      tester,
+    ) async {
+      await tester.binding.setSurfaceSize(const Size(390, 844));
+      addTearDown(() => tester.binding.setSurfaceSize(null));
 
-        final vm = createViewModel();
-        await vm.setCustomPage(
-          TextbookPage(
-            id: 'test_py',
-            fileName: 'pythagoras_page.png',
-            mimeType: 'image/png',
-            bytes: _tinyPngBytes(),
-            subject: 'Math',
-            sampleKey: 'pythagoras',
-          ),
-        );
+      final vm = createViewModel();
+      await vm.setCustomPage(
+        TextbookPage(
+          id: 'test_py',
+          fileName: 'pythagoras_page.png',
+          mimeType: 'image/png',
+          bytes: _tinyPngBytes(),
+          subject: 'Math',
+          sampleKey: 'pythagoras',
+        ),
+      );
 
-        await tester.pumpWidget(ShikshAiApp(viewModel: vm, useGoogleFonts: false));
-        await tester.pump(const Duration(milliseconds: 300));
+      await tester.pumpWidget(
+        ShikshAiApp(viewModel: vm, useGoogleFonts: false),
+      );
+      await tester.pump(const Duration(milliseconds: 300));
 
-        expect(find.text('ShikshAI'), findsOneWidget);
-        expect(tester.takeException(), isNull);
-      },
-    );
+      expect(find.text('ShikshAI'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
   });
 }

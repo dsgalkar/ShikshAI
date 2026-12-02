@@ -10,7 +10,7 @@ import '../../domain/models/tutor_language.dart';
 /// Multimodal Gemini 2.5 Flash service powered by `firebase_ai` (Gemini Developer API).
 class FirebaseAiService {
   FirebaseAiService({String modelName = 'gemini-2.5-flash'})
-      : this._withModel(modelName);
+    : this._withModel(modelName);
 
   FirebaseAiService._withModel(this._modelName);
 
@@ -23,8 +23,9 @@ class FirebaseAiService {
     final googleAi = FirebaseAI.googleAI();
     return googleAi.generativeModel(
       model: _modelName,
-      systemInstruction:
-          systemInstruction == null ? null : Content.system(systemInstruction),
+      systemInstruction: systemInstruction == null
+          ? null
+          : Content.system(systemInstruction),
       generationConfig: generationConfig,
     );
   }
@@ -53,11 +54,11 @@ class FirebaseAiService {
           ),
         ),
         'keyFormulaOrRule': Schema.string(
-          description: 'Core formula, equation, or scientific rule to remember.',
+          description:
+              'Core formula, equation, or scientific rule to remember.',
         ),
         'realWorldExample': Schema.string(
-          description:
-              'Relatable everyday rural/classroom example from Indian student life.',
+          description: 'Relatable everyday rural/classroom example from Indian student life.',
         ),
       },
     );
@@ -221,7 +222,8 @@ class FirebaseAiService {
 
     final chat = model.startChat(history: chatHistory);
     final content = Content.multi([
-      if (activePage != null) InlineDataPart(activePage.mimeType, activePage.bytes),
+      if (activePage != null)
+        InlineDataPart(activePage.mimeType, activePage.bytes),
       TextPart(prompt),
     ]);
 
